@@ -84,8 +84,8 @@ export class TimeUtils {
   // 根據地理位置獲取時區
   static async getTimeZoneByLocation(): Promise<string> {
     try {
-      const position = await this.getCurrentPosition();
-      const { latitude, longitude } = position.coords;
+
+
       return this.getUserTimeZone();
     } catch (error) {
       console.warn('無法獲取地理位置，使用系統時區:', error);
@@ -401,24 +401,5 @@ export class TimeUtils {
   }
 
   // 調試用：顯示時間轉換的詳細資訊
-  static debugTimeConversion(utcString: string): void {
-    console.group('時間轉換調試');
-    // console.log('原始字串:', utcString);
-    // console.log('是否包含時區資訊:', utcString.includes('Z') || !!utcString.match(/[+-]\d{2}:\d{2}$/));
 
-    try {
-      const date1 = new Date(utcString);
-      // console.log('直接解析結果:', date1.toString(), '有效:', !isNaN(date1.getTime()));
-
-      const date2 = new Date(utcString + 'Z');
-      // console.log('加 Z 後解析結果:', date2.toString(), '有效:', !isNaN(date2.getTime()));
-
-      // console.log('本地時間結果:', this.utcToLocal(utcString));
-      // console.log('用戶時區:', this.getUserTimeZone());
-    } catch (error) {
-      console.error('解析錯誤:', error);
-    }
-
-    console.groupEnd();
-  }
 }
